@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=DroidForge Studio
+Comment=Android USB development workbench
+Exec=droidforge-studio
+Terminal=false
+Categories=Development;IDE;
