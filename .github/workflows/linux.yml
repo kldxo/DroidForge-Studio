@@ -1,0 +1,32 @@
+name: Linux verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: GTK dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-gtksource-5 gir1.2-gdkpixbuf-2.0 librsvg2-common xvfb xauth dbus-x11
+      - name: Unit tests
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+      - name: GTK runtime smoke
+        run: xvfb-run -a dbus-run-session -- /usr/bin/python3 smoke_ui.py
+      - name: Package
+        run: |
+          bash scripts/build-deb.sh
+          dpkg-deb --info dist/*.deb
+          dpkg-deb --contents dist/*.deb
+          (cd dist && sha256sum *.deb > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-deb
+          path: dist/
+          if-no-files-found: error
