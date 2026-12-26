@@ -1,28 +1,30 @@
-# DroidForge Studio 0.3.0
+# DroidForge Studio 0.4.0 (release candidate)
+A native GTK4 / Libadwaita Linux Android workbench with GtkSourceView Bash editor, bilingual Arabic/English interface, and the original USB-only deployment engine.
 
-An independent, lightweight Linux desktop workbench for developers who build Android apps and deploy to a real USB phone. Python 3.10+ / Tkinter. No emulator, bundled Android SDK, or telemetry.
-
-## Install
-On Ubuntu/Debian with an appropriate Android SDK, JDK and Gradle installed:
+## Install / run
+Ubuntu 24.04 or Debian with GTK4, Libadwaita and GtkSourceView 5:
 ```sh
-sudo apt install ./droidforge-studio_0.3.0_all.deb
-droidforge-studio
+sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-gtksource-5 gir1.2-gdkpixbuf-2.0 librsvg2-common adb git scrcpy
+bash run.sh
 ```
-For source use: `sudo apt install python3-tk adb git scrcpy`, then `bash run.sh`. Optional GitHub repository inspection uses an installed, separately authenticated GitHub CLI (`gh`).
+Build a .deb via `bash scripts/build-deb.sh`; install with `sudo apt install ./dist/droidforge-studio_0.4.0_all.deb`.
+Android SDK, JDK, Gradle and optional gh require separate installation.
 
-## Workflow
-1. Choose the Gradle project root; enter its assemble task, e.g. `:app:assembleDebug`.
-2. Compile without a phone, or connect exactly one authorized physical USB phone and choose build/run.
-3. To run a trusted Bash update, paste the script. A private source snapshot is created first. Restore creates a new directory, not an in-place overwrite.
-4. Use Logcat, scrcpy, local Git inspection or optional GitHub repository metadata inspection. Stop cancels active commands.
-5. APK install uses aapt2 to identify the launch activity and targets the selected USB serial. Automatic build/run requires a single newly generated universal APK.
+## Features
+- Native Arabic RTL / English LTR, original SVG icons, dark theme and grouped tools.
+- Bounded discovery of Gradle projects in Projects, Downloads, Documents and working directory; select a single result. No Gradle execution during discovery.
+- USB and installed tools detection. Exactly one authorized physical USB phone for deployment.
+- Bash script syntax highlighting, line numbers; build, deploy, install APK, mirror, Logcat.
+- Private cancellable backups, restore to a separate directory, local Git inspection, optional GitHub metadata via gh.
+- Build without phone; reject stale or ambiguous APK output. No simulator.
 
 ## Security
-Bash and Gradle execute with your user's permissions; they are NOT sandboxed. Only run trusted projects and scripts. Backups exclude build/cache/Git directories but can contain private data and preserve symlinks, so do not share them blindly. No credentials are collected or embedded. GitHub inspection uses the user's existing gh authentication; the app does not publish repositories.
-## Build / test
+Bash and Gradle are NOT sandboxed: only use trusted projects and scripts. Backup contents remain local and may include secrets. Device and Git operations are user initiated; initial launch only checks tools and ADB. MIT license; external libraries remain under their own licenses and are not bundled.
+
+## Validation
 ```sh
-python3 -m unittest discover -s tests -v
+/usr/bin/python3 -m unittest discover -s tests -v
+xvfb-run -a dbus-run-session -- /usr/bin/python3 smoke_ui.py
 bash scripts/build-deb.sh
 ```
-See TEST_REPORT.md and KNOWN_ISSUES.md for verified scope and limitations.
-MIT licensed; no third-party source bundled. Python, Tk, Gradle, Android SDK, Git, gh and scrcpy remain separately installed tools under their own licenses.
+Do not publish a release until the runtime smoke test and package gates pass.

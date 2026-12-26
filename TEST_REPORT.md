@@ -1,11 +1,7 @@
-# Verification report — 0.3.0
-- Original ZIP integrity: passed.
-- Baseline: 5 tests passed.
-- Updated: 20 tests passed, including actual subprocess success/failure/timeout/cancellation and filesystem snapshots. ADB, Gradle and gh workflow tests use mocks, not real devices or remote requests.
-- Python compileall: passed.
-- Debian package construction and payload inspection: see build verification.
-- GUI rendering, real Android SDK/Gradle/USB, scrcpy and live authenticated GitHub checks: not tested.
-- No original DOT X Studio or iDotx code was included or modified. Review was limited to supplied independent DroidForge files.
+# 0.4.0 release candidate
+- Baseline source: all 15 files matched GitHub main 8f2c5f40e1e3f55d2be8485b56c657f274a49745.
+- Core engine unchanged. 24 automated unit/regression/discovery tests passed locally.
+- GTK4, Libadwaita and GtkSourceView are absent from the build workspace; GUI smoke is NOT yet verified locally. CI gate must pass before release.
+- Android USB, Gradle, real device and visual acceptance require local validation.
 
-- Package root permissions 0755; extracted launcher and packaged Python imports verified.
-- Secret scan of source: no common credential patterns detected; heuristic, not a formal audit.
+- Local Debian build and package inventory passed; common credential pattern scan passed.

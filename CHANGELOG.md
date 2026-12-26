@@ -1,8 +1,8 @@
+# 0.4.0 — candidate
+- Replace Tkinter with native GTK4/Libadwaita and GtkSourceView 5.
+- Arabic/English switch, RTL layout with LTR code, dark workbench, original SVG buttons.
+- Bounded project discovery and asynchronous USB/tool inspection.
+- Retain 0.3.0 operation engine unchanged; update Debian dependencies.
+- Add discovery tests and GTK runtime smoke/CI.
 # 0.3.0
-- Cancellation-aware private snapshots, separate restore, bounded process output.
-- Validate operations/tasks, reject stale or ambiguous APKs, recheck USB identity.
-- Optional read-only GitHub repository inspection via gh.
-- Confirm trusted Gradle/Bash execution; improved Arabic UI labels.
-- Debian package build script, desktop entry, regression and process tests.
-# 0.2.0
-- Compile only, logcat, Git inspection, restore and partial Arabic UI.
+- Cancellable snapshots, APK freshness checks, USB filtering, local Git and optional GitHub metadata.

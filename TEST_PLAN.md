@@ -1,3 +1,6 @@
-# Acceptance
-Core release gates: source syntax, all unit/regression tests, package construction and inventory, secret-pattern scan, no original assets or credentials in payload. Test real phone and GUI separately on Ubuntu before claiming verified device support.
-Manual: launch, select project, USB check, trusted script backup/cancel/restore, compile, build/install/start, reject two devices, Logcat stop, mirror, Git and optional gh inspection. Verify no accidental overwrite; inspect RAM/CPU and UI layout.
+# 0.4.0 release gates
+1. Run all unit/regression tests.
+2. Run GTK smoke with xvfb/DBus: window creation, syntax, language/RTL, worker and clipboard.
+3. Build Debian and inspect payload, dependencies and checksums.
+4. Review source for secrets and ensure unchanged engine.
+5. Only publish Release after gate passes. Real user device acceptance remains separate; document scope.
